@@ -155,7 +155,7 @@ class EuropeZoneIdToZoneMapper : Mapper<List<String>, List<Zone>> {
             )
             "$region/Belgrade" -> Zone(
                 zoneIdString, region,
-                country = listOf("Serbia", "Kosovo", "RS", "XK"),
+                country = listOf("Serbia", "RS", "\uD83C\uDDF7\uD83C\uDDF8"),
                 keywords = listOf("Belgrade", "Novi Sad", "Niš", "Kragujevac", "Subotica", "Zrenjanin", "Pančevo", "Čačak", "Novi Pazar", "Kraljevo", "Pristina", "Prizren", "Peć", "Gjakova", "Mitrovica", "Ferizaj", "Gjilan", "Kosovska Mitrovica", "Podujevo", "Vučitrn")
             )
             "$region/Skopje" -> Zone(
