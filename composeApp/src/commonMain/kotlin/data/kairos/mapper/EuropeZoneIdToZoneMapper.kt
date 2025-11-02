@@ -58,8 +58,20 @@ class EuropeZoneIdToZoneMapper : Mapper<List<String>, List<Zone>> {
             )
             "$region/Prague" -> Zone(
                 zoneIdString, region,
-                country = listOf("Czech Republic", "Czechia", "CZ", "\uD83C\uDDE8\uD83C\uDDFF"),
-                keywords = listOf("Prague", "Brno", "Ostrava", "Plzeň", "Liberec", "Olomouc", "České Budějovice", "Ústí nad Labem", "Hradec Králové", "Pardubice")
+                country = listOf("Czech Republic", "CZ", "\uD83C\uDDE8\uD83C\uDDFF"),
+                keywords = listOf(
+                    "Prague",
+                    "Czechia",
+                    "Brno",
+                    "Ostrava",
+                    "Plzeň",
+                    "Liberec",
+                    "Olomouc",
+                    "České Budějovice",
+                    "Ústí nad Labem",
+                    "Hradec Králové",
+                    "Pardubice"
+                )
             )
             "$region/Zurich" -> Zone(
                 zoneIdString, region,
