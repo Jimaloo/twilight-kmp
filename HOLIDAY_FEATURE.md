@@ -73,6 +73,10 @@ ktor-client-android (Android platform)
 ktor-client-darwin (iOS platform)
 ```
 
+**Android Permissions Required:**
+
+- `android.permission.INTERNET` - Required for making HTTP requests to the holiday API
+
 ## Code Changes Summary
 
 ### Modified Files
