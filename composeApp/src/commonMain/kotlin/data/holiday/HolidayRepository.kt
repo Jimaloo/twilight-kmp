@@ -5,6 +5,7 @@ import data.holiday.model.Holiday
 import io.ktor.client.*
 import io.ktor.client.call.*
 import io.ktor.client.plugins.contentnegotiation.*
+import io.ktor.client.plugins.logging.*
 import io.ktor.client.request.*
 import io.ktor.serialization.kotlinx.json.*
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -26,6 +27,14 @@ class HolidayRepository {
                 prettyPrint = true
                 isLenient = true
             })
+        }
+        install(Logging) {
+            logger = object : io.ktor.client.plugins.logging.Logger {
+                override fun log(message: String) {
+                    co.touchlab.kermit.Logger.d("HTTP Client") { message }
+                }
+            }
+            level = LogLevel.INFO
         }
     }
 
