@@ -80,7 +80,7 @@ class EuropeZoneIdToZoneMapper : Mapper<List<String>, List<Zone>> {
             "$region/Isle_of_Man",
             "$region/Jersey" -> Zone(
                 zoneIdString, region,
-                country = listOf("United Kingdom", "UK", "\uD83C\uDDEC\uD83C\uDDE7"),
+                country = listOf("United Kingdom", "GB", "\uD83C\uDDEC\uD83C\uDDE7"),
                 keywords = listOf("London", "Bristol", "Liverpool")
             )
             "$region/Dublin" -> Zone(
