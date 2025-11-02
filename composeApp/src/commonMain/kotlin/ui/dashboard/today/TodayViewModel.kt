@@ -3,6 +3,8 @@ package ui.dashboard.today
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.navigation.NavHostController
+import data.holiday.HolidayRepository
+import data.holiday.model.Holiday
 import data.kairos.KairosRepository
 import data.location.LocationRepository
 import data.location.model.Location
@@ -28,6 +30,7 @@ class TodayViewModel(
     private val repository: LocationRepository,
     private val kairosRepository: KairosRepository,
     private val locationFormRepository: LocationFormRepository,
+    private val holidayRepository: HolidayRepository,
 ) : ViewModel(), KoinComponent {
     companion object {
         const val SCROLL_WHEEL_PAGE_SIZE = 300
@@ -41,6 +44,7 @@ class TodayViewModel(
     init {
         loadPreferences()
         loadLocations()
+        loadHolidays()
     }
 
     private fun loadPreferences() {
@@ -69,7 +73,8 @@ class TodayViewModel(
                         name = zone.city,
                         regionName = zone.city,
                         zoneId = zone.zoneIdString
-                    )
+                    ),
+                    localLocationZone = zone
                 )
             }
         }
@@ -81,6 +86,34 @@ class TodayViewModel(
                             LocalDateTime.now(location.zone).toInstant(TimeZone.UTC).epochSeconds
                         }
                     )
+                }
+            }
+        }
+    }
+
+    private fun loadHolidays() {
+        viewModelScope.launch {
+            // Load holidays for local location
+            val zone = state.value.localLocationZone
+            zone?.countryCode?.let { countryCode ->
+                val nextHoliday = holidayRepository.getNextHoliday(countryCode)
+                _state.update { it.copy(localLocationNextHoliday = nextHoliday) }
+            }
+
+            // Load holidays for all saved locations
+            repository.getLocations().collect { locations ->
+                locations.forEach { location ->
+                    val zone = kairosRepository.search(location.zoneId)
+                    zone?.countryCode?.let { countryCode ->
+                        launch {
+                            val nextHoliday = holidayRepository.getNextHoliday(countryCode)
+                            _state.update { currentState ->
+                                currentState.copy(
+                                    locationHolidays = currentState.locationHolidays + (location.id to nextHoliday)
+                                )
+                            }
+                        }
+                    }
                 }
             }
         }
@@ -179,7 +212,10 @@ data class TodayUiState(
     val openEditLocation: Boolean = false,
     val openEditLocationDialog: Boolean = false,
 
-    val scrollToTop: Boolean = false
+    val scrollToTop: Boolean = false,
+    val localLocationZone: data.kairos.model.Zone? = null,
+    val localLocationNextHoliday: Holiday? = null,
+    val locationHolidays: Map<String, Holiday?> = emptyMap()
 )
 
 sealed interface TodayAction {

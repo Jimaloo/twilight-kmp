@@ -1,6 +1,7 @@
 package di
 
 import com.delacrixmorgan.twilight.TwilightDatabase
+import data.holiday.HolidayRepository
 import data.kairos.KairosRepository
 import data.location.LocationRepository
 import data.location.LocationRepositoryImpl
@@ -34,7 +35,7 @@ fun initKoin(appDeclaration: KoinAppDeclaration = {}) =
 
 fun viewModelModule() = module {
     // Dashboard
-    viewModel { TodayViewModel(get(), get(), get(), get()) }
+    viewModel { TodayViewModel(get(), get(), get(), get(), get()) }
     viewModel { SettingsViewModel(get()) }
     viewModel { AppInfoViewModel() }
     // Form
@@ -52,6 +53,7 @@ fun repositoryModule() = module {
     single<PreferencesRepository> { PreferencesRepositoryImpl() }
     single<LocationRepository> { LocationRepositoryImpl() }
     single<LocationFormRepository> { LocationFormRepositoryImpl() }
+    single<HolidayRepository> { HolidayRepository() }
 }
 
 fun mapperModule() = module {

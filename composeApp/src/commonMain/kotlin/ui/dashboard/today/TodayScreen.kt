@@ -40,6 +40,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.compose.LocalLifecycleOwner
+import data.holiday.model.Holiday
 import data.location.model.Location
 import data.preferences.model.DateFormatPreference
 import data.preferences.model.LocationFormatPreference
@@ -77,7 +78,8 @@ fun TodayScreen(
                         locationFormatPreference = state.locationFormatPreference,
                         dateFormatPreference = state.dateFormatPreference,
                         offsetInMinutes = state.offsetInMinutes,
-                        location = location
+                        location = location,
+                        holiday = state.localLocationNextHoliday
                     )
                     HorizontalDivider(color = MaterialTheme.colorScheme.onSurface)
                 }
@@ -90,6 +92,7 @@ fun TodayScreen(
                             dateFormatPreference = state.dateFormatPreference,
                             offsetInMinutes = state.offsetInMinutes,
                             location = location,
+                            holiday = state.locationHolidays[location.id],
                             onClick = { onAction(TodayAction.OnSelectedLocation(it)) },
                         )
                     }
@@ -199,13 +202,15 @@ private fun EditableNameTimeView(
     dateFormatPreference: DateFormatPreference,
     offsetInMinutes: Int,
     location: Location,
-    onClick: ((Location) -> Unit)
+    holiday: Holiday? = null,
+    onClick: ((Location) -> Unit)? = null,
 ) {
     NameTimeView(
         locationFormatPreference = locationFormatPreference,
         dateFormatPreference = dateFormatPreference,
         offsetInMinutes = offsetInMinutes,
         location = location,
+        holiday = holiday,
         onClick = onClick
     )
 }
@@ -217,6 +222,7 @@ private fun NameTimeView(
     dateFormatPreference: DateFormatPreference,
     offsetInMinutes: Int,
     location: Location,
+    holiday: Holiday? = null,
     onClick: ((Location) -> Unit)? = null,
 ) {
     val offsetMinutes = DateTimePeriod(minutes = offsetInMinutes)
@@ -263,6 +269,14 @@ private fun NameTimeView(
             text = dateMonthTime,
             style = MaterialTheme.typography.bodyLarge
         )
+
+        if (holiday != null) {
+            Text(
+                text = "🎉 ${holiday.name} - ${holiday.toDisplayDate()}",
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.primary
+            )
+        }
 
         Text(
             text = hourMinuteTime,

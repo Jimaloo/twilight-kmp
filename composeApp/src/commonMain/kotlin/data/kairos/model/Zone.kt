@@ -17,6 +17,8 @@ data class Zone(
     val timeZone get() = TimeZone.of(zoneIdString)
     val zone get() = zoneIdString.split("/").first()
     val city get() = zoneIdString.split("/").last().replace(Regex("[_-]"), " ")
+    val countryCode: String? get() = country.getOrNull(1) // Get the 2-letter ISO code
+    val countryName: String? get() = country.getOrNull(0) // Get the country name
     private val tags: List<String> get() = (listOf(region.name, zone, city) + country + keywords)
 
     fun doesMatchSearchQuery(query: String): Boolean {
